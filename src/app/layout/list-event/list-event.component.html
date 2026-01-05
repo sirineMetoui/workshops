@@ -16,10 +16,10 @@
                      style="height: 200px; object-fit: cover;">
 
                 <div class="card-body">
-                    <h5 class="card-title">{{ e.title }}</h5>
+                    <h5 class="card-title" appHighlight>{{ e.title }}</h5>
             <!-- <p class="text-muted">put your data</p> -->
-                    <p>Date : {{ e.date | date }}</p>
-                    <!-- <p class="fw-bold">put your data</p> -->
+                    <p>Date : {{ e.date |  date: 'medium' }}</p>
+                    <p class="fw-bold">prix : {{ e.price | currency:'TND' :'symbol':'1.3-3'}}</p>
                     <p>Lieu : {{ e.place }}</p>
   <p>Likes : {{ e.nblikes }}</p>
                     <!-- Bouton Like -->

@@ -9,6 +9,7 @@ import { HomeComponent } from './layout/home/home.component';
 import { NotFoundComponent } from './layout/not-found/not-found.component';
 import { ListEventComponent } from './layout/list-event/list-event.component';
 import { FormsModule } from '@angular/forms';
+import { HighlightDirective } from './shared/directives/highlight.directive';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { FormsModule } from '@angular/forms';
     FooterComponent,
     HomeComponent,
     NotFoundComponent,
-    ListEventComponent
+    ListEventComponent,
+       HighlightDirective
   ],
   imports: [
     BrowserModule,
