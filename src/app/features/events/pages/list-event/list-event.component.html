@@ -26,7 +26,8 @@
                     <button  (click)=like(e) [disabled]="isExpired(e)" class="btn btn-sm btn-primary" >
                         👍 Like
                     </button>
-                    <span class="ms-2">put your data</span>
+<!-- <a routerLink="/home" routerLinkActive="active">Accueil</a> -->
+                    <a [routerLink]="['/events',e.id]" class="btn btn-sm btn-outline-primary ms-2">see details</a>
                 </div>
             </div>
         </div>
