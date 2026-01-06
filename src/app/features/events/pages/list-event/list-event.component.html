@@ -1,8 +1,8 @@
-
+<!-- 
 <div class="container py-4">
     <h2 class="mb-3">Liste des événements</h2>
 
-    <!-- Recherche -->
+  
 <input type="text" placeholder="Rechercher un événement" [(ngModel)]="searchText" class="form-control mb-4"/>
 
 
@@ -17,20 +17,28 @@
 
                 <div class="card-body">
                     <h5 class="card-title" appHighlight>{{ e.title }}</h5>
-            <!-- <p class="text-muted">put your data</p> -->
                     <p>Date : {{ e.date |  date: 'medium' }}</p>
                     <p class="fw-bold">prix : {{ e.price | currency:'TND' :'symbol':'1.3-3'}}</p>
                     <p>Lieu : {{ e.place }}</p>
   <p>Likes : {{ e.nblikes }}</p>
-                    <!-- Bouton Like -->
                     <button  (click)=like(e) [disabled]="isExpired(e)" class="btn btn-sm btn-primary" >
                         👍 Like
                     </button>
-<!-- <a routerLink="/home" routerLinkActive="active">Accueil</a> -->
                     <a [routerLink]="['/events',e.id]" class="btn btn-sm btn-outline-primary ms-2">see details</a>
                 </div>
             </div>
         </div>
     </div>
     </div>
+</div> -->
+
+
+
+<div class="row g-3">
+  <div class="col-md-4" *ngFor="let e of events">
+    <app-event-card
+      [event]="e"
+      (likeClicked)="like(e)">
+    </app-event-card>
+  </div>
 </div>

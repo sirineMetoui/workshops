@@ -7,7 +7,6 @@ import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HomeComponent } from './layout/home/home.component';
 import { NotFoundComponent } from './layout/not-found/not-found.component';
-import { ListEventComponent } from '../app/features/events/pages/list-event/list-event.component';
 import { FormsModule } from '@angular/forms';
 import { HighlightDirective } from './shared/directives/highlight.directive';
 
@@ -18,8 +17,7 @@ import { HighlightDirective } from './shared/directives/highlight.directive';
     FooterComponent,
     HomeComponent,
     NotFoundComponent,
-    ListEventComponent,
-       HighlightDirective
+      HighlightDirective
   ],
   imports: [
     BrowserModule,

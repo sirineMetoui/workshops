@@ -5,12 +5,14 @@ import { ListEventComponent } from './pages/list-event/list-event.component';
 import { EventDetailComponent } from './pages/event-detail/event-detail.component';
 
 const routes: Routes = [
-  
- 
+  {
+    path: '',
+    component: EventsComponent,
+    children: [
       { path: '', component: ListEventComponent },
       { path: ':id', component: EventDetailComponent }
-  
-  
+    ]
+  }
 ];
 
 @NgModule({
