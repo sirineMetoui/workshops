@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { EventsRoutingModule } from './events-routing.module';
 import { EventsComponent } from './events.component';
@@ -7,6 +8,7 @@ import { EventDetailComponent } from './pages/event-detail/event-detail.componen
 import { EventCardComponent } from './components/event-card/event-card.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { ListEventComponent } from './pages/list-event/list-event.component';
+import { AddEventComponent } from './components/add-event/add-event.component';
 
 
 @NgModule({
@@ -15,14 +17,14 @@ import { ListEventComponent } from './pages/list-event/list-event.component';
     EventDetailComponent,
     ListEventComponent,
     EventCardComponent,
-    SearchBarComponent
+    SearchBarComponent,
+    AddEventComponent
   ],
   imports: [
+    ReactiveFormsModule,
     CommonModule,
-    EventsRoutingModule
-  ],
-    exports: [
-    EventCardComponent   // si tu veux l’utiliser dans un autre module
+    EventsRoutingModule,
+    FormsModule
   ]
 })
 export class EventsModule { }

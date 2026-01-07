@@ -38,21 +38,26 @@ searchText: string = '';
 like(event:Event){
  event.nblikes++;  
 }
-
+  searchItem: string = ' ';
+ eventList: Event[] = [];
+  filteredList: Event[] = [];
 
 isExpired(event:Event):boolean{
   return new Date(event.date) < new Date();
 
 }
 
-filteredEvents() {
-  if (!this.searchText) return this.events; // si vide, retourne tout
-  const search = this.searchText.toLowerCase();
-  return this.events.filter(e =>
-    e.title.toLowerCase().includes(search) ||
-    e.place.toLowerCase().includes(search)
-  );
-}
+ filter() {
+    console.log(this.filteredList);
+    return this.eventList.filter(
+        (eventItem) =>
+          eventItem.title
+            .toLowerCase()
+            .includes(this.searchItem.toLowerCase()) ||
+          eventItem.place.toLowerCase().includes(this.searchItem.toLowerCase())
+      );
+   
+  }
 
 
 }

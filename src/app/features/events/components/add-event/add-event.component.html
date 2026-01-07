@@ -1,0 +1,81 @@
+<div class="container mt-4">
+
+  <h2>Proposer un événement</h2>
+
+  <form [formGroup]="addEventForm" (ngSubmit)="onSubmit()">
+
+    <!-- Titre -->
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control" formControlName="title">
+
+      <small class="text-danger"
+             *ngIf="addEventForm.get('title')?.invalid && addEventForm.get('title')?.touched">
+        Le titre doit contenir au moins 5 lettres et uniquement des lettres.
+      </small>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" formControlName="description"></textarea>
+
+      <small class="text-danger"
+             *ngIf="addEventForm.get('description')?.invalid && addEventForm.get('description')?.touched">
+        La description doit contenir au moins 30 caractères.
+      </small>
+    </div>
+
+    <!-- Image -->
+    <div class="mb-3">
+      <label class="form-label">Image (URL)</label>
+      <input type="text" class="form-control" formControlName="image">
+    </div>
+
+    <!-- Date -->
+    <div class="mb-3">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" formControlName="date">
+
+      <small class="text-danger"
+             *ngIf="addEventForm.get('date')?.invalid && addEventForm.get('date')?.touched">
+        La date est obligatoire.
+      </small>
+    </div>
+
+    <!-- Prix -->
+    <div class="mb-3">
+      <label class="form-label">Prix</label>
+      <input type="text" class="form-control" formControlName="price">
+
+      <small class="text-danger"
+             *ngIf="addEventForm.get('price')?.invalid && addEventForm.get('price')?.touched">
+        Le prix doit être un nombre valide (ex : 20 ou 20.5).
+      </small>
+    </div>
+
+    <!-- Nombre de places -->
+    <div class="mb-3">
+      <label class="form-label">Nombre de places</label>
+      <input type="text" class="form-control" formControlName="nbPlaces">
+
+      <small class="text-danger"
+             *ngIf="addEventForm.get('nbPlaces')?.invalid && addEventForm.get('nbPlaces')?.touched">
+        Le nombre de places doit être entre 1 et 100.
+      </small>
+    </div>
+
+    <!-- Disponible -->
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" formControlName="available">
+      <label class="form-check-label">Disponible</label>
+    </div>
+
+    <!-- Bouton -->
+    <button class="btn btn-success" type="submit"  [disabled]="addEventForm.invalid">
+      Ajouter l'événement
+    </button>
+
+  </form>
+
+</div>
